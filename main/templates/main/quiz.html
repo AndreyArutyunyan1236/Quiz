@@ -5,6 +5,15 @@
     <title>Title</title>
 </head>
 <body>
-    {{ question }}
+    {% for q in quest %}
+        <h3>{{ q.question }}</h3>
+        {% for i in list %}
+            {% if i == quest.right %}
+                <button><a href="#">{{ i }}</a></button>
+            {% else %}
+                <button><a href="#">{{ i }}</a></button>
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
 </body>
 </html>
