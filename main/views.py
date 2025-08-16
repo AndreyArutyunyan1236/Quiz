@@ -22,25 +22,24 @@ def quiz_creation(request):
 
 def quiz(request):
     quest = Question.objects.all()
-    question_list = []
-    question: str = ''
+    questions_with_answers = []
 
     for q in quest:
-        question = q.question
-        right = q.right_answer
-        wrong1 = q.wrong_answer_1
-        wrong2 = q.wrong_answer_2
-        wrong3 = q.wrong_answer_3
-
-        question_list = [right, wrong1, wrong2, wrong3]
-
-        rd.shuffle(question_list)
+        answers = [q.right_answer, q.wrong_answer_1, q.wrong_answer_2, q.wrong_answer_3]
+        rd.shuffle(answers)
+        questions_with_answers.append({
+            'question': q,
+            'answers': answers,
+        })
 
     context = {
-        'quest': quest,
-        'question': question,
-        'list': question_list,
+        'questions': questions_with_answers
     }
-    
     return render(request, 'main/quiz.html', context)
 
+
+def right_page(request):
+    return render(request, 'main/right.html')
+
+def wrong_page(request):
+    return render(request, 'main/wrong.html')

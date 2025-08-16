@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>QUIZ</title>
 </head>
 <body>
-    {% for q in quest %}
-        <h3>{{ q.question }}</h3>
-        {% for i in list %}
-            {% if i == quest.right %}
-                <button><a href="#">{{ i }}</a></button>
-            {% else %}
-                <button><a href="#">{{ i }}</a></button>
-            {% endif %}
-        {% endfor %}
+    {% for item in questions %}
+    <h3>{{ item.question.question }}</h3>
+    {% for ans in item.answers %}
+        {% if ans == item.question.right_answer %}
+            <button><a href="{% url 'right' %}">{{ ans }}</a></button>
+        {% else %}
+            <button><a href="{% url 'wrong' %}">{{ ans }}</a></button>
+        {% endif %}
     {% endfor %}
+{% endfor %}
 </body>
 </html>
